@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Christmas With You ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+
+    background:
+    radial-gradient(ellipse at center,
+    #183027 0%,
+    #0c1915 50%,
+    #080e0c 100%);
+
+    color: white;
+    font-family: 'Cairo', sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* CHRISTMAS LIGHTS */
+
+.lights {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+
+    display: flex;
+    justify-content: space-around;
+
+    padding: 15px 5px;
+    z-index: 5;
+}
+
+.light {
+    width: 9px;
+    height: 14px;
+    border-radius: 50%;
+    animation: glow 1.5s infinite alternate;
+}
+
+.light:nth-child(4n+1) {
+    background: #e84b50;
+    box-shadow: 0 0 15px #e84b50;
+}
+
+.light:nth-child(4n+2) {
+    background: #e5c46c;
+    box-shadow: 0 0 15px #e5c46c;
+}
+
+.light:nth-child(4n+3) {
+    background: #75c99b;
+    box-shadow: 0 0 15px #75c99b;
+}
+
+.light:nth-child(4n) {
+    background: #b18bdf;
+    box-shadow: 0 0 15px #b18bdf;
+}
+
+@keyframes glow {
+    from { opacity: .4; }
+    to { opacity: 1; }
+}
+
+/* CHRISTMAS TREE */
+
+.tree {
+    position: fixed;
+    right: 4%;
+    bottom: 0;
+
+    font-size: clamp(100px, 18vw, 230px);
+    opacity: .15;
+
+    filter: drop-shadow(0 0 20px #1c8c56);
+    pointer-events: none;
+}
+
+/* MAIN CARD */
+
+.card {
+    position: relative;
+    z-index: 2;
+
+    width: 90%;
+    max-width: 450px;
+
+    padding: 40px 25px;
+    text-align: center;
+
+    border: 1px solid #ffffff20;
+    border-radius: 25px;
+
+    background: rgba(255,255,255,.055);
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+    0 0 60px #0008,
+    0 0 35px #b72d3820;
+
+    animation: entrance 1.5s ease;
+}
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TOP TEXT */
+
+.top-text {
+    color: #d8b779;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+    direction: ltr;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    font-weight: 400;
+    color: #f3dfc6;
+    margin-bottom: 10px;
+    direction: ltr;
+}
+
+.description {
+    font-size: 13px;
+    color: #b9c8bd;
+    margin-bottom: 35px;
+    direction: ltr;
+}
+
+/* HEART BUTTON */
+
+.heart-button {
+    border: none;
+    background: transparent;
+    font-size: 90px;
+    cursor: pointer;
+
+    filter: drop-shadow(0 0 15px #e84b50);
+    animation: heartbeat 1.5s infinite;
+    transition: .4s;
+}
+
+.heart-button:hover {
+    transform: scale(1.15);
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+.click-text {
+    color: #d8b779;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 20px;
+    direction: ltr;
+}
+
+/* LOVE MESSAGE */
+
+.message {
+    display: none;
+    animation: reveal 1.5s ease;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message h2 {
+    font-family: 'Cairo', sans-serif;
+    font-size: 25px;
+    color: #e6bd83;
+    margin: 20px 0;
+    direction: rtl;
+}
+
+.message p {
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    line-height: 2.2;
+    color: #f0e6df;
+    font-weight: 400;
+
+    direction: rtl;
+    text-align: center;
+}
+
+.message .ending {
+    font-family: 'Playfair Display', serif;
+    color: #e5c17e;
+    font-size: 25px;
+    margin-top: 25px;
+    direction: ltr;
+}
+
+.divider {
+    width: 60px;
+    height: 1px;
+    background: #d8b779;
+    margin: 20px auto;
+}
+
+/* SNOW */
+
+.snowflake {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    animation: snow linear forwards;
+    z-index: 1;
+    opacity: .7;
+}
+
+@keyframes snow {
+    to {
+        transform:
+        translate(var(--drift), 110vh)
+        rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* FLOATING HEARTS */
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+    z-index: 6;
+}
+
+@keyframes floatUp {
+    to {
+        transform:
+        translateY(-110vh)
+        rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* FOOTER */
+
+.background-text {
+    position: fixed;
+    bottom: 20px;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #ffffff30;
+
+    direction: ltr;
+}
+
+/* MOBILE */
+
+@media(max-width: 480px) {
+
+    .card {
+        padding: 32px 20px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .message h2 {
+        font-size: 22px;
+    }
+
+    .message p {
+        font-size: 14px;
+    }
+
+    .heart-button {
+        font-size: 80px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- CHRISTMAS LIGHTS -->
+
+<div class="lights" id="lights"></div>
+
+<!-- CHRISTMAS TREE -->
+
+<div class="tree">🎄</div>
+
+<!-- MAIN CONTAINER -->
+
+<div class="card">
+
+    <div class="top-text">
+        A SPECIAL MOMENT
+    </div>
+
+    <h1>
+        Christmas With You
+    </h1>
+
+    <p class="description">
+        One heart, one love, one beautiful year ahead.
+    </p>
+
+    <!-- HEART -->
+
+    <button class="heart-button" id="heart">
+        ❤️
+    </button>
+
+    <p class="click-text" id="clickText">
+        CLICK THE HEART
+    </p>
+
+    <!-- LOVE MESSAGE -->
+
+    <div class="message" id="message">
+
+        <h2>
+            حبيبتي وروحي ❤️
+        </h2>
+
+        <div class="divider"></div>
+
+        <p id="typing"></p>
+
+        <div class="ending">
+            I LOOOOOVE YOU ❤️
+        </div>
+
+        <div class="divider"></div>
+
+        <p style="color:#d8b779; direction:ltr;">
+            ✨ Merry Christmas & Happy New Year ✨
+        </p>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<div class="background-text">
+    MADE WITH LOVE ❤️
+</div>
+
+
+<script>
+
+// ELEMENTS
+
+const heart = document.getElementById("heart");
+const message = document.getElementById("message");
+const typing = document.getElementById("typing");
+const clickText = document.getElementById("clickText");
+
+let opened = false;
+
+
+// LOVE MESSAGE
+
+const loveMessage =
+"حبيبتي وروحي، ربنا يخليكي ليا وتفضلي دايمًا معايا في كل سنة. يا قطتي، ودايمًا معايا في كل لحظة. ربنا يديم وجودك في حياتي ونفضل مع بعض في كل سنة جديدة. بحبككككك يا روح قلبي ❤️";
+
+
+// CHRISTMAS LIGHTS
+
+const lights = document.getElementById("lights");
+
+for (let i = 0; i < 30; i++) {
+
+    const light = document.createElement("span");
+
+    light.className = "light";
+
+    light.style.animationDelay =
+        Math.random() * 2 + "s";
+
+    lights.appendChild(light);
+
+}
+
+
+// SNOW ANIMATION
+
+function createSnow() {
+
+    const snow = document.createElement("div");
+
+    snow.className = "snowflake";
+
+    snow.textContent =
+        Math.random() > .5 ? "❄" : "•";
+
+    snow.style.left =
+        Math.random() * 100 + "vw";
+
+    snow.style.fontSize =
+        (8 + Math.random() * 12) + "px";
+
+    snow.style.animationDuration =
+        (5 + Math.random() * 7) + "s";
+
+    snow.style.setProperty(
+        "--drift",
+        (Math.random() - .5) * 150 + "px"
+    );
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => snow.remove(), 12000);
+
+}
+
+setInterval(createSnow, 250);
+
+
+// FLOATING HEARTS
+
+function createHeart() {
+
+    const h = document.createElement("div");
+
+    h.className = "floating-heart";
+
+    const emojis = ["❤️", "🤍", "💗", "✨"];
+
+    h.textContent =
+        emojis[Math.floor(Math.random() * emojis.length)];
+
+    h.style.left =
+        Math.random() * 100 + "vw";
+
+    h.style.fontSize =
+        (12 + Math.random() * 18) + "px";
+
+    h.style.animationDuration =
+        (5 + Math.random() * 4) + "s";
+
+    document.body.appendChild(h);
+
+    setTimeout(() => h.remove(), 10000);
+
+}
+
+
+// TYPING EFFECT
+
+function typeMessage() {
+
+    let i = 0;
+
+    const timer = setInterval(() => {
+
+        typing.textContent += loveMessage[i];
+
+        i++;
+
+        if (i >= loveMessage.length) {
+            clearInterval(timer);
+        }
+
+    }, 65);
+
+}
+
+
+// HEART CLICK EVENT
+
+heart.addEventListener("click", () => {
+
+    if (opened) return;
+
+    opened = true;
+
+    heart.style.display = "none";
+    clickText.style.display = "none";
+
+    message.style.display = "block";
+
+    typeMessage();
+
+    // HEART CELEBRATION
+
+    for (let i = 0; i < 15; i++) {
+        setTimeout(createHeart, i * 300);
+    }
+
+    // GENTLE FLOATING HEARTS
+
+    setInterval(createHeart, 1300);
+
+});
+
+</script>
+
+</body>
+</html>
